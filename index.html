@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buy Artisan Mug · $39.99</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f8faff 0%, #eef2f7 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+    }
+
+    .store-card {
+      max-width: 900px;
+      width: 100%;
+      background: rgba(255,255,255,0.75);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 2.5rem;
+      box-shadow: 0 25px 40px -12px rgba(0,20,50,0.25), 0 8px 18px rgba(0,0,0,0.05);
+      padding: 2.5rem 2.2rem;
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #0a1e2f;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.8rem;
+      border-bottom: 2px solid rgba(70, 130, 200, 0.2);
+      padding-bottom: 1.2rem;
+    }
+
+    h1 i {
+      color: #2b6c9e;
+      font-size: 2rem;
+    }
+
+    .product-panel {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: stretch;
+    }
+
+    .product-visual {
+      flex: 1 1 260px;
+      background: linear-gradient(135deg, #1e2f47, #1e3b5a);
+      border-radius: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem 1.5rem;
+      color: white;
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.3), 0 15px 20px -10px #0b1b2e;
+      min-height: 280px;
+    }
+
+    .product-icon {
+      font-size: 5.5rem;
+      filter: drop-shadow(0 10px 12px rgba(0,0,0,0.4));
+      margin-bottom: 1rem;
+      color: #b3e0ff;
+    }
+
+    .product-name {
+      font-size: 1.6rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      background: rgba(255,255,255,0.1);
+      padding: 0.4rem 1.2rem;
+      border-radius: 60px;
+      backdrop-filter: blur(4px);
+      margin-top: 0.5rem;
+    }
+
+    .product-desc {
+      font-size: 0.95rem;
+      opacity: 0.9;
+      margin-top: 0.5rem;
+      text-align: center;
+      font-weight: 300;
+    }
+
+    .payment-side {
+      flex: 2 1 400px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+
+    .price-tag {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      background: #ffffffd0;
+      border-radius: 1.5rem;
+      padding: 1rem 1.8rem;
+      box-shadow: 0 6px 14px rgba(0, 20, 30, 0.06);
+      border: 1px solid rgba(255,255,255,0.8);
+    }
+
+    .price-label {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #2c3e4f;
+    }
+
+    .price-amount {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #0e2a42;
+      letter-spacing: -0.02em;
+    }
+
+    .price-amount small {
+      font-size: 1rem;
+      font-weight: 400;
+      color: #6a7f92;
+      margin-left: 0.2rem;
+    }
+
+    .checkout-box {
+      background: #ffffffd0;
+      border-radius: 2rem;
+      padding: 2rem 1.8rem;
+      box-shadow: 0 12px 28px -8px rgba(0,30,50,0.12);
+      border: 1px solid rgba(255,255,255,0.9);
+      backdrop-filter: blur(4px);
+    }
+
+    .checkout-box h2 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #132b3f;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .checkout-box h2 i {
+      color: #2b6c9e;
+    }
+
+    .pay-button {
+      display: flex;
+      width: 100%;
+      background: #1e3b5a;
+      color: white;
+      border: none;
+      padding: 1.1rem 1.5rem;
+      font-size: 1.15rem;
+      font-weight: 600;
+      border-radius: 2rem;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7rem;
+      cursor: pointer;
+      transition: 0.2s ease;
+      margin-top: 0.8rem;
+      box-shadow: 0 12px 18px -8px rgba(20, 60, 100, 0.4);
+      letter-spacing: 0.3px;
+      text-decoration: none;
+    }
+
+    .pay-button:hover {
+      background: #1f496e;
+      transform: scale(1.01);
+      box-shadow: 0 16px 22px -8px rgba(20, 70, 120, 0.5);
+    }
+
+    .pay-button:active {
+      background: #14324a;
+      transform: scale(0.99);
+    }
+
+    .pay-button i {
+      font-size: 1.2rem;
+    }
+
+    .small-note {
+      text-align: center;
+      font-size: 0.75rem;
+      color: #7b8e9f;
+      margin-top: 0.8rem;
+      letter-spacing: 0.02em;
+    }
+
+    .small-note i {
+      margin-right: 0.3rem;
+    }
+
+    @media (max-width: 700px) {
+      .store-card {
+        padding: 1.5rem;
+      }
+      h1 {
+        font-size: 2rem;
+      }
+      .product-panel {
+        flex-direction: column;
+      }
+      .price-tag {
+        padding: 0.8rem 1.2rem;
+      }
+      .price-amount {
+        font-size: 1.8rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 0.8rem;
+      }
+      .store-card {
+        padding: 1.2rem;
+        border-radius: 2rem;
+      }
+      .checkout-box {
+        padding: 1.5rem 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="store-card">
+    <h1>
+      <i class="fas fa-bag-shopping"></i>
+      Simple Store
+    </h1>
+
+    <div class="product-panel">
+      <div class="product-visual">
+        <i class="fas fa-mug-hot product-icon"></i>
+        <div class="product-name">Artisan Mug</div>
+        <div class="product-desc">hand-glazed · limited edition</div>
+      </div>
+
+      <div class="payment-side">
+        <div class="price-tag">
+          <span class="price-label"><i class="fas fa-tag" style="margin-right: 0.5rem; color: #2b6c9e;"></i>Total</span>
+          <span class="price-amount">$39.99 <small>USD</small></span>
+        </div>
+
+        <div class="checkout-box">
+          <h2>
+            <i class="fas fa-credit-card"></i>
+            Secure checkout
+          </h2>
+
+          <!--
+            ============================================================
+            REPLACE THE LINK BELOW WITH YOUR STRIPE PAYMENT LINK
+            ============================================================
+            1. Go to https://dashboard.stripe.com/payment-links
+            2. Create a payment link for $39.99
+            3. Copy the URL (looks like https://buy.stripe.com/xxxx)
+            4. Paste it in the href="" below, replacing YOUR_STRIPE_PAYMENT_LINK_HERE
+            ============================================================
+          -->
+          <a href="YOUR_STRIPE_PAYMENT_LINK_HERE"
+             class="pay-button"
+             target="_blank"
+             rel="noopener">
+            <i class="fas fa-lock"></i>
+            Pay $39.99
+          </a>
+
+          <div class="small-note">
+            <i class="fas fa-shield-alt"></i>
+            Payment processed securely by Stripe
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
